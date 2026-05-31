@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Han’s World</title>
+  <meta
+    name="description"
+    content="Han’s World — a simple place for games and digital gifts."
+  />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#111827" />
+  <link rel="apple-touch-icon" href="https://hansbirthday.vercel.app/heart-icon-192.png" />
+  
+  <script src="game.js" defer></script>
+  <script src="level2.js" defer></script>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Han’s World" />
+  <meta
+    property="og:description"
+    content="A simple place for games and digital gifts."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hans-world.vercel.app" />
+  <meta property="og:image" content="https://hansbirthday.vercel.app/heart-icon-512.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Han’s World" />
+  <meta
+    name="twitter:description"
+    content="A simple place for games and digital gifts."
+  />
+  <meta name="twitter:image" content="https://hansbirthday.vercel.app/heart-icon-512.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #f8f8fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #111827;
+      --soft: #eef0f4;
+      --border: #e5e7eb;
+      --shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+      --radius: 20px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #f8fafc;
+      --soft: #334155;
+      --border: #334155;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      background-image: linear-gradient(to bottom right, var(--bg), var(--soft));
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+
+    .container {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 40px 28px;
+      backdrop-filter: blur(8px);
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: var(--soft);
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--text);
+      transition: transform 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    .top {
+      margin-bottom: 32px;
+    }
+
+    .label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--soft);
+      padding: 8px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    .menu {
+      display: grid;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(17, 24, 39, 0.08);
+      border-color: #d1d5db;
+    }
+
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .card-text h2 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .card-text p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .arrow {
+      color: var(--muted);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    code {
+      background: var(--soft);
+      padding: 2px 6px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88em;
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 24px 16px;
+      }
+
+      .container {
+        padding: 28px 18px;
+        border-radius: 22px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .card-text p {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="container">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+        <span class="icon-sun">☀️</span>
+        <span class="icon-moon" style="display:none;">🌙</span>
+      </button>
+      <header class="top">
+        <div class="label">Han’s World</div>
+        <h1>Welcome to Han’s World</h1>
+        <p class="lead">
+          A simple little place for games and digital gifts made with love.
+        </p>
+      </header>
+
+      <nav class="menu">
+        <a href="bowling.html" class="card">
+          <div class="card-left">
+            <div class="icon">🎳</div>
+            <div class="card-text">
+              <h2>Anniversary Bowling</h2>
+              <p>Play the anniversary bowling game.</p>
+            </div>
+          </div>
+          <div class="arrow">→</div>
+        </a>
+
+        <a href="2025bday.html" class="card">
+          <div class="card-left">
+            <div class="icon">🎂</div>
+            <div class="card-text">
+              <h2>2025 Birthday</h2>
+              <p>Open the birthday digital gift page.</p>
+            </div>
+          </div>
+          <div class="arrow">→</div>
+        </a>
+      </nav>
+
+    </section>
+  </main>
+
+  <script>
+    // Theme Management
+    const themeToggle = document.getElementById('themeToggle');
+    const sunIcon = themeToggle.querySelector('.icon-sun');
+    const moonIcon = themeToggle.querySelector('.icon-moon');
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      if (theme === 'dark') {
+        sunIcon.style.display = 'none';
+        moonIcon.style.display = 'inline';
+      } else {
+        sunIcon.style.display = 'inline';
+        moonIcon.style.display = 'none';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('theme') || 
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+    setTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    });
+  </script>
+  </body>
+  </html>

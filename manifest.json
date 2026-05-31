@@ -1,0 +1,21 @@
+{
+  "name": "Han's World",
+  "short_name": "Han's World",
+  "description": "A simple place for games and digital gifts.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#f8f8fb",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "https://hansbirthday.vercel.app/heart-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://hansbirthday.vercel.app/heart-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

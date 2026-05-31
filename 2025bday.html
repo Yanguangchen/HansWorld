@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday, Ly Gia Han! — Tiny Platformer</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#111827" />
+  <link rel="apple-touch-icon" href="https://hansbirthday.vercel.app/heart-icon-192.png" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com/" />
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://hansbirthday.vercel.app/style.css" />
+  <style>
+    [data-theme="dark"] body {
+      background: #0f172a !important;
+      color: #f8fafc !important;
+    }
+    [data-theme="dark"] .card {
+      background: #1e293b !important;
+      color: #f8fafc !important;
+      border-color: #334155 !important;
+    }
+    [data-theme="dark"] .top-banner h1 {
+      color: #f8fafc !important;
+    }
+    [data-theme="dark"] .instructions {
+      color: #94a3b8 !important;
+    }
+    [data-theme="dark"] .hud {
+      background: rgba(30, 41, 59, 0.8) !important;
+      color: #f8fafc !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-banner">
+    <h1>Happy Birthday, <span class="name">Ly Gia Han</span>! 🎂💖</h1>
+  </div>
+
+  <main class="game-wrapper">
+    <canvas id="game" width="960" height="720" aria-label="Birthday platformer for Ly Gia Han"></canvas>
+
+    <div class="card" id="startCard">
+      <h2>Collect all the hearts and reach the cake!</h2>
+      <ul>
+        <li>Move: ← → or A D</li>
+        <li>Jump: ↑ / W / Space</li>
+        <li>Pause: P &nbsp;&nbsp; Restart: R</li>
+      </ul>
+      <button id="startBtn" type="button">Start (Enter)</button>
+      <div style="height:8px"></div>
+      <button id="startLevel2Btn" type="button">Start Level 2 (Dino Run)</button>
+    </div>
+
+    <div class="card win" id="winCard" hidden>
+      <h2>You did it! 💖</h2>
+      <p>You collected all the hearts and reached the cake.</p>
+      <button id="playAgainBtn" type="button">Play Again</button>
+      <div style="height:8px"></div>
+      <button id="startLevel2FromWinBtn" type="button">Start Level 2</button>
+    </div>
+
+    <div class="hud" id="hud">
+      <div id="heartsHud">0/6</div>
+    </div>
+
+    <div class="instructions">
+      Move: ← → / A D • Jump: ↑ / W / Space • Pause: P • Restart: R
+    </div>
+
+    <div class="controls" id="controls">
+      <div class="joystick" id="joystick" aria-label="Move">
+        <div class="joy-base"></div>
+        <div class="joy-stick" id="joyStick"></div>
+      </div>
+
+      <div class="buttons">
+        <button class="btn jump" id="jumpBtn" aria-label="Jump">Jump</button>
+        <div class="mini">
+          <button class="btn mini-btn" id="pauseBtn" aria-label="Pause">Pause</button>
+          <button class="btn mini-btn" id="restartBtn" aria-label="Restart">Restart</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <audio id="bgm" preload="auto" loop>
+    <source src="https://hansbirthday.vercel.app/bgmusic.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="level2.js"></script>
+  <script src="game.js"></script>
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme') || 
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+  </body>
+  </html>
